@@ -2,6 +2,8 @@
 
 Race to reconstruct a bug fix from a public GitHub pull request. Play as a guest or sign in with GitHub to compete on the featured challenges.
 
+Try it at [https://deepak123bharat.github.io/patch-race/](https://deepak123bharat.github.io/patch-race/) and play as a guest.
+
 | Mode | Progress | Leaderboard |
 | --- | --- | --- |
 | Guest | Profile, runs and imported challenges stay in this browser's local storage. | Personal scores persist across visits on the same origin and project path. |
