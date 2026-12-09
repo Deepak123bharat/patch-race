@@ -1,0 +1,11 @@
+import { cp, writeFile, rm, mkdir } from "node:fs/promises";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+const root = fileURLToPath(new URL("../", import.meta.url));
+const docs = resolve(root, "docs");
+const dist = resolve(root, "dist");
+await mkdir(docs, { recursive: true });
+await rm(resolve(docs, "assets"), { force: true, recursive: true });
+await cp(dist, docs, { recursive: true });
+await writeFile(resolve(docs, ".nojekyll"), "");
+console.log("Guest frontend ready in docs/. Worker assets ready in dist/.");

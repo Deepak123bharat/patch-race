@@ -1,0 +1,46 @@
+{
+  "name": "patchrace-pages",
+  "version": "1.1.0",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/prepare-pages.mjs",
+    "preview": "vite preview",
+    "test": "node --import tsx scripts/check-game.ts && node --import tsx scripts/check-hosting.ts",
+    "typecheck": "tsc --noEmit",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "db:remote": "wrangler d1 migrations apply DB --remote",
+    "db:generate": "drizzle-kit generate",
+    "api:dev": "wrangler dev --local",
+    "api:deploy": "wrangler deploy",
+    "art": "node scripts/art.mjs"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.2",
+    "lucide-react": "^1.31.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261201.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.3.1",
+    "drizzle-kit": "0.31.11",
+    "typescript": "5.9.3",
+    "vite": "8.4.1",
+    "wrangler": "4.170.0",
+    "tsx": "4.23.15"
+  },
+  "type": "module",
+  "overrides": {
+    "@esbuild-kit/core-utils": { "esbuild": "0.25.12" },
+    "miniflare": { "ws": "8.23.1" }
+  },
+  "description": "Race to reconstruct bug fixes from public GitHub repositories."
+}
