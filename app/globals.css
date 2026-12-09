@@ -81,7 +81,6 @@ a {
 }
 button:focus-visible,
 a:focus-visible,
-.select:focus-within,
 textarea:focus-visible,
 input:focus-visible {
   outline: 3px solid #9284ff;
@@ -145,6 +144,7 @@ nav {
   height: 100%;
 }
 nav button,
+.repoLink,
 .help {
   font-size: 15px;
   color: #5c606c;
@@ -153,6 +153,14 @@ nav button,
 }
 nav button {
   position: relative;
+}
+.repoLink {
+  min-width: 32px;
+  justify-content: center;
+}
+.repoLink svg {
+  width: 19px;
+  height: 19px;
 }
 nav button[aria-current] {
   color: #ed4e1a;
@@ -169,6 +177,7 @@ nav button[aria-current]:after {
   background: var(--orange);
 }
 nav button:hover,
+.repoLink:hover,
 .help:hover,
 .player:hover,
 .rowTitle:hover,
@@ -375,6 +384,11 @@ h2 {
 .filters {
   gap: 10px;
 }
+.filterSelect {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
 .select,
 .secondary,
 .start {
@@ -385,7 +399,7 @@ h2 {
 .select {
   display: flex;
   align-items: center;
-  position: relative;
+  width: 100%;
   border-radius: 8px;
   padding: 0 12px;
   height: 39px;
@@ -403,18 +417,60 @@ h2 {
 .select svg {
   color: #656673;
 }
+.select svg:first-child {
+  width: 16px;
+  height: 16px;
+}
 .select svg:last-of-type {
   margin-left: 5px;
 }
-.select select {
+.select[aria-expanded="true"] {
+  border-color: #9b9ca9;
+}
+.select[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.filterMenu {
   position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-  opacity: 0;
+  z-index: 5;
+  width: max-content;
+  min-width: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: white;
+  border: 1px solid #dadce3;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px #1717281a;
+}
+.filterMenu li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 6px;
   cursor: pointer;
-  appearance: none;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.filterMenu li span {
+  flex: 1;
+}
+.filterMenu li > svg {
+  width: 16px;
+  height: 16px;
+}
+.filterMenu li[data-active="true"],
+.filterMenu li:hover {
+  background: #f1f1f6;
+}
+.filterMenu li[aria-selected="true"] {
+  color: #a73513;
+  background: #fff1e9;
+  font-weight: 600;
 }
 .select:hover,
 .secondary:hover,
@@ -901,6 +957,9 @@ textarea {
   font-weight: 630;
 }
 @media (max-width: 1080px) {
+  .repoLink span {
+    display: none;
+  }
   .wrap {
     width: 92%;
   }
@@ -1016,16 +1075,33 @@ textarea {
     font-size: 12px;
   }
 }
-@media (max-width: 725px) {
-  .wrap {
-    width: 92%;
+@media (min-width: 961px) and (max-width: 1200px) {
+  .bar:has(.tools .start) {
+    column-gap: 20px;
   }
+  .bar:has(.tools .start) .help span {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
   .bar {
     height: auto;
     flex-wrap: wrap;
     gap: 0;
     justify-content: space-between;
     padding-top: 13px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    height: 51px;
+    gap: 24px;
+    margin-top: 4px;
+  }
+}
+@media (max-width: 725px) {
+  .wrap {
+    width: 92%;
   }
   .tools {
     gap: 16px;
@@ -1036,13 +1112,6 @@ textarea {
   }
   .divider {
     height: 21px;
-  }
-  nav {
-    order: 3;
-    width: 100%;
-    height: 51px;
-    gap: 24px;
-    margin-top: 4px;
   }
   nav button {
     font-size: 14px;
@@ -1108,9 +1177,6 @@ textarea {
     gap: 5px;
     font-size: 13px;
     height: 36px;
-  }
-  .select svg:first-child {
-    display: none;
   }
   .select svg:last-of-type {
     margin: 0;
@@ -1369,7 +1435,7 @@ textarea {
   .row.challenge > div:nth-child(2) {
     margin-left: 0;
   }
-  .bar nav svg {
+  .bar nav button svg {
     display: none;
   }
   .search > svg {

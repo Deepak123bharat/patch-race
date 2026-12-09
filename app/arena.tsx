@@ -14,7 +14,6 @@ import {
   X,
   RotateCcw,
   LoaderCircle,
-  BookMarked,
   ListFilter,
   Check,
   CircleAlert,
@@ -28,6 +27,7 @@ import {
 import { key, parseRepo, base, duration, score, visible, type Card, type Run } from "./game";
 import { search } from "./importer";
 import { GitHub, RepoIcon, Avatar, avatarColors } from "./icons";
+import { Select } from "./filter-select";
 type Race = {
   p: ReturnType<typeof visible>;
   r: Run;
@@ -78,33 +78,6 @@ type Replies = {
 };
 function errorText(err: unknown) {
   return err instanceof Error ? err.message : "Something went wrong. Try again.";
-}
-function Select({
-  label,
-  value,
-  options,
-  onChange,
-  icon,
-}: {
-  label: string;
-  value: string;
-  options: string[];
-  onChange: (v: string) => void;
-  icon: ReactNode;
-}) {
-  return (
-    <label className="select">
-      {icon}
-      <span>{value || label}</span>
-      <ChevronDown size={15} />
-      <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}>
-        <option value="">{label}</option>
-        {options.map((x) => (
-          <option key={x}>{x}</option>
-        ))}
-      </select>
-    </label>
-  );
 }
 function Level({ level }: { level: string }) {
   return (
@@ -525,6 +498,11 @@ export default function Arena({ cards, session }: { cards: Card[]; session: Sess
                 {name}
               </button>
             ))}
+            <a className="repoLink" href="https://github.com/Deepak123bharat/patch-race"
+              target="_blank" rel="noopener noreferrer" aria-label="PatchRace repository on GitHub"
+              title="PatchRace repository on GitHub">
+              <GitHub /><span>GitHub</span>
+            </a>
           </nav>
           <div className="tools">
             <button className="help" onClick={() => setModal("help")} aria-label="How to play">
@@ -636,7 +614,7 @@ export default function Arena({ cards, session }: { cards: Card[]; session: Sess
                     ...(repo ? [repo] : []),
                   ]),
                 ].sort()}
-                icon={<BookMarked size={16} />}
+                icon={<GitHub />} showOptionIcon
               />
             </div>
             <div className="panel board">
@@ -713,7 +691,7 @@ export default function Arena({ cards, session }: { cards: Card[]; session: Sess
                     options={repos}
                     value={filter}
                     onChange={setFilter}
-                    icon={<BookMarked size={16} />}
+                    icon={<GitHub />} showOptionIcon
                   />
                 )}
                 <Select
